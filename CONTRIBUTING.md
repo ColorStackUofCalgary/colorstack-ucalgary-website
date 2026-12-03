@@ -13,13 +13,15 @@ The current Tech Lead is set in `.github/CODEOWNERS`, so GitHub requests their r
 
 ## Branches
 
-| Branch                        | What it's for       | Where it deploys |
-| ----------------------------- | ------------------- | ---------------- |
-| `main`                        | The live website    | Production       |
-| `dev`                         | Testing and staging | Dev site         |
-| `feature/<issue#>-short-name` | Your work           | Not deployed     |
+| Branch                        | What it's for       | Where it deploys                                                 |
+| ----------------------------- | ------------------- | ---------------------------------------------------------------- |
+| `main`                        | The live website    | [colorstackucalgary.com](https://colorstackucalgary.com)         |
+| `dev`                         | Testing and staging | A preview link, posted by Cloudflare on the latest `dev` commit  |
+| `feature/<issue#>-short-name` | Your work           | A preview link, posted by Cloudflare on your PR after every push |
 
 Never commit directly to `main` or `dev`. Always branch off `dev`.
+
+Every push to your branch builds a preview of the site. Open the link from Cloudflare's comment on your PR to check your changes the same way the Tech Lead will.
 
 ## How to contribute
 
@@ -51,7 +53,7 @@ The Tech Lead reviews PRs from the description and the screenshots, not by readi
 | **Summary**                | One or two sentences on what this PR does, plus `Closes #<issue>`                         |
 | **What changed**           | A short bullet list of the main changes, like new pages, components, or content           |
 | **Why**                    | The reason for the change, if it isn't obvious from the issue                             |
-| **How to test**            | Steps to see it working locally with `npm run dev`                                        |
+| **How to test**            | Steps to see it working on the preview link or locally with `npm run dev`                 |
 | **Screenshots**            | Required. Desktop and mobile, before and after if something changed visually              |
 | **Notes for the reviewer** | Anything worth knowing: shortcuts you took, known issues, new packages, or follow-up work |
 
@@ -65,7 +67,7 @@ The Tech Lead reviews PRs from the description and the screenshots, not by readi
 > - Tier data in `src/data/sponsors.ts`
 > - "Sponsors" link added to the navbar
 >
-> **How to test:** Run `npm run dev`, go to Sponsors from the navbar, and check the table on mobile width.
+> **How to test:** Open the preview link, go to Sponsors from the navbar, and check the table on mobile width.
 >
 > **Notes for the reviewer:** Tier prices are placeholders until the execs confirm them.
 

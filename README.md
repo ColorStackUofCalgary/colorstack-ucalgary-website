@@ -2,6 +2,8 @@
 
 This is the official website for ColorStack at the University of Calgary. We're a community for Black, Latinx, and Indigenous students in tech, and this site is where students and sponsors can find out who we are, what we do, and how to get involved.
 
+**Live site:** [colorstackucalgary.com](https://colorstackucalgary.com)
+
 ## Tech stack
 
 - React + TypeScript, built with Vite
@@ -10,7 +12,7 @@ This is the official website for ColorStack at the University of Calgary. We're 
 - Motion for animations
 - Installable as an app on phones (PWA)
 - Vitest and Playwright for testing
-- Hosted on Cloudflare Pages
+- Hosted on Cloudflare Workers
 
 ## Getting started
 
