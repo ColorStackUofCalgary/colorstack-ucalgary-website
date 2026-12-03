@@ -10,7 +10,10 @@ test("shows the home page", () => {
         </MemoryRouter>
     );
     expect(
-        screen.getByRole("heading", { name: "ColorStack UCalgary" })
+        screen.getByRole("heading", {
+            level: 1,
+            name: /find your people in tech/i,
+        })
     ).toBeInTheDocument();
 });
 
