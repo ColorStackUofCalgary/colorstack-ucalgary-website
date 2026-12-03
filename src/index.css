@@ -1,13 +1,32 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/instrument-sans/wght-italic.css";
+@import "@fontsource-variable/jetbrains-mono";
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+    --color-brand-red: #cc0000;
+    --color-brand-red-dark: #8f0000;
+    --color-gold: #fcb432;
+    --color-ink: #1c1512;
+    --color-ink-soft: #4a3f38;
+    --color-cream: #fbf6ec;
+    --color-sand: #f1e8d8;
+    --color-clay: #e3d7c6;
+    --color-stone: #b8aa9e;
+    --color-linen: #e8dfd6;
+    --color-night-line: #3a2f29;
+    --font-display: "Bricolage Grotesque Variable", sans-serif;
+    --font-mono: "JetBrains Mono Variable", monospace;
+}
+
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: "Geist Variable", sans-serif;
+    --font-heading: var(--font-display);
+    --font-sans: "Instrument Sans Variable", sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -130,5 +149,115 @@
     }
     html {
         @apply font-sans;
+    }
+}
+
+@keyframes ribbon-draw {
+    from {
+        stroke-dashoffset: 2400;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes float-a {
+    0%,
+    100% {
+        transform: rotate(-4deg) translateY(0);
+    }
+    50% {
+        transform: rotate(-2.5deg) translateY(-10px);
+    }
+}
+
+@keyframes float-b {
+    0%,
+    100% {
+        transform: rotate(3deg) translateY(0);
+    }
+    50% {
+        transform: rotate(4.5deg) translateY(-8px);
+    }
+}
+
+@keyframes wave-drift {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes shimmer {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: -200% 0;
+    }
+}
+
+.ribbon-draw {
+    stroke-dasharray: 2400;
+    animation: ribbon-draw 2.4s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+.ribbon-draw-late {
+    stroke-dasharray: 2400;
+    animation: ribbon-draw 2.4s 0.25s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+.float-a {
+    transform: rotate(-4deg);
+    animation: float-a 7s ease-in-out infinite;
+}
+
+.float-b {
+    transform: rotate(3deg);
+    animation: float-b 8s ease-in-out infinite;
+}
+
+.wave-front {
+    animation: wave-drift 26s linear infinite;
+}
+
+.wave-back {
+    animation: wave-drift 38s linear infinite reverse;
+}
+
+.skeleton {
+    display: block;
+    border-radius: 6px;
+    background: linear-gradient(
+        90deg,
+        var(--skeleton-base) 25%,
+        var(--skeleton-shine) 50%,
+        var(--skeleton-base) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s linear infinite;
+}
+
+.skeleton-light {
+    --skeleton-base: var(--color-clay);
+    --skeleton-shine: var(--color-sand);
+}
+
+.skeleton-dark {
+    --skeleton-base: var(--color-night-line);
+    --skeleton-shine: #54453c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ribbon-draw,
+    .ribbon-draw-late,
+    .float-a,
+    .float-b,
+    .wave-front,
+    .wave-back,
+    .skeleton {
+        animation: none;
     }
 }
